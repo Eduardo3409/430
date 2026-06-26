@@ -1,0 +1,66 @@
+# Sistema de Control de Inventario de la Cafetería Escolar
+
+# 1. Definición del inventario utilizando un diccionario (Producto: Precio)
+inventario = {
+    "Mollete": 35.00,
+    "Refresco": 20.00,
+    "Papas": 18.50,
+    "Torta": 40.00,
+    "Agua": 15.00,
+    "Café": 25.00
+}
+
+def mostrar_menu():
+    """Despliega los productos disponibles en la cafetería."""
+    print("\n" + "="*30)
+    print("   MENÚ DE LA CAFETERÍA")
+    print("="*30)
+    # Iteración de la estructura usando .items() para obtener llave y valor
+    for producto, precio in inventario.items():
+        print(f"• {producto:<12} -> ${precio:>6.2f}")
+    print("="*30)
+
+def registrar_venta():
+    mostrar_menu()
+    
+    print("\n--- Registro de Venta ---")
+    # Solicitamos el producto y usamos .strip().capitalize() para normalizar el texto
+    # (Así, si el usuario escribe "mollete" o "  MOLLETE ", lo detectará correctamente)
+    producto_solicitado = input("Ingresa el nombre del producto: ").strip().capitalize()
+    
+    # Reto extra: Validar si el producto existe usando el método .get()
+    # Si no existe, .get() devolverá None en lugar de romper el programa
+    precio_producto = inventario.get(producto_solicitado)
+    
+    if precio_producto is None:
+        print(f"\n  ¡Alerta! El producto '{producto_solicitado}' no está registrado en el inventario.")
+        print("Por favor, verifica la ortografía e intenta de nuevo.")
+    else:
+        # Si el producto existe, solicitamos la cantidad
+        try:
+            cantidad = int(input(f"¿Cuántas unidades de '{producto_solicitado}' deseas llevar?: "))
+            
+            if cantidad <= 0:
+                print(" La cantidad debe ser mayor a cero.")
+                return
+                
+            # Cálculo del total
+            total = precio_producto * cantidad
+            
+            # Despliegue de resultados
+            print("\n" + "-"*30)
+            print("       TICKET DE VENTA       ")
+            print("-"*30)
+            print(f"Producto:   {producto_solicitado}")
+            print(f"Cantidad:   {cantidad}")
+            print(f"Precio Uni: ${precio_producto:.2f}")
+            print("-"*30)
+            print(f"TOTAL A PAGAR: ${total:.2f}")
+            print("-"*30)
+            
+        except ValueError:
+            print(" Error: Por favor, ingresa un número entero válido para la cantidad.")
+
+# Ejecución del programa
+if __name__ == "__main__":
+    registrar_venta()
